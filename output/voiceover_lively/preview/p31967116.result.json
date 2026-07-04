@@ -1,0 +1,19 @@
+{
+  "id": "p31967116",
+  "wav": "/home/aljereau/git/MisoTTS-umon/output/voiceover_lively/preview/p31967116.wav",
+  "ok": false,
+  "dur": 4.8,
+  "temperature": 0.9,
+  "topk": 50,
+  "seed": 23769,
+  "ref": "reference_lively.wav",
+  "drift": 2.34,
+  "term": -5.2,
+  "wer": 0.429,
+  "repeat": null,
+  "reasons": [
+    "voice drift 2.34>2.2 (sounds like a different voice)"
+  ],
+  "transcript": "So yeah, Uman turns that into about 10 seconds of work.",
+  "secs": 226.0
+}

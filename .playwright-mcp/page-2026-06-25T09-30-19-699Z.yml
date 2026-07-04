@@ -1,0 +1,84 @@
+- generic:
+  - generic:
+    - generic:
+      - complementary:
+        - generic:
+          - generic:
+            - generic: Miso Studio
+            - generic: voice playground
+        - generic:
+          - generic: Your voices
+          - generic:
+            - generic:
+              - generic: M
+              - generic:
+                - generic: My voice
+                - generic: 25.4s
+              - button: ✕
+        - generic:
+          - button: + Add voice
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=1]: My voice
+              - paragraph: 25.4s reference
+            - generic: ready
+          - generic:
+            - generic:
+              - button: ✨ Write with AI
+              - textbox:
+                - /placeholder: Type what you want the voice to say…
+                - text: Welcome to Stillwater, your sanctuary for peace and tranquility. As you begin this journey, find a comfortable position. Allow your body to relax, releasing any tension. Gently close your eyes, if it feels right. Bring your awareness to your breath, feeling it flow in and out. Let the stillness of Stillwater guide you to inner calm.
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: Delivery style
+                    - generic: Natural
+                  - generic:
+                    - generic:
+                      - slider
+                  - generic:
+                    - generic: Steady & clear
+                    - generic: Lively & expressive
+                - generic:
+                  - generic:
+                    - generic: How many to try
+                    - generic: "4"
+                  - generic:
+                    - generic:
+                      - slider
+                  - generic:
+                    - generic: fast
+                    - generic: best match
+              - generic:
+                - generic:
+                  - button: Advanced settings
+              - generic:
+                - generic: Makes a few versions and keeps the one that sounds most like your voice.
+                - button: Generate
+          - generic:
+            - generic:
+              - heading [level=2]: Results
+            - generic: Your voice clips will appear here — best match first.
+  - dialog "Add a voice" [ref=e83]:
+    - generic [ref=e84]:
+      - heading "Add a voice" [level=2] [ref=e85]
+      - paragraph [ref=e86]: Give us a clean sample (about 10–25 seconds). We'll transcribe it for you.
+    - generic [ref=e87]:
+      - button "Upload file" [ref=e88]
+      - button "Record" [active] [ref=e89]
+    - generic [ref=e90]:
+      - generic [ref=e91]: Microphone
+      - generic [ref=e102]:
+        - button "🎙 Start recording" [ref=e103]
+        - generic [ref=e104]: Speak naturally for 10–25 seconds.
+    - generic [ref=e93]:
+      - generic [ref=e94]: Voice name
+      - textbox "e.g. My voice" [ref=e95]
+    - generic [ref=e96]:
+      - generic [ref=e97]: What's said (optional)
+      - textbox "Leave blank and we'll write it down" [ref=e98]
+    - generic [ref=e99]:
+      - button "Cancel" [ref=e100]
+      - button "Add voice" [ref=e101]

@@ -44,3 +44,6 @@ context_audio.wav
 *.pt
 *.ckpt
 *.safetensors
+.env
+playground/generated/
+.handoffs/

@@ -1,0 +1,60 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Miso Studio
+      - generic [ref=e15]: voice playground
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your voices
+      - generic [ref=e18]: No voices yet — add one below.
+    - button "+ Add voice" [ref=e20]
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - heading "No voice selected" [level=1] [ref=e25]
+          - paragraph [ref=e26]: Add a voice to begin
+        - generic [ref=e27]: warming up…
+      - generic [ref=e29]:
+        - button "Quick line" [ref=e30]
+        - button "Script" [ref=e31]
+      - generic [ref=e33]:
+        - button "✨ Write with AI" [disabled] [ref=e34]
+        - textbox "Type what you want the voice to say…" [ref=e35]: Now the part recruiters love.
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - generic [ref=e39]: Delivery style
+              - generic [ref=e40]: Natural
+            - slider [ref=e45] [cursor=pointer]
+            - generic [ref=e46]:
+              - generic [ref=e47]: Steady & clear
+              - generic [ref=e48]: Lively & expressive
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - generic [ref=e51]: How many to try
+              - generic [ref=e52]: "4"
+            - slider [ref=e57] [cursor=pointer]
+            - generic [ref=e58]:
+              - generic [ref=e59]: fast
+              - generic [ref=e60]: best match
+        - button "Advanced settings" [ref=e63] [cursor=pointer]
+        - generic [ref=e64]:
+          - generic [ref=e65]: Makes a few versions and keeps the one that sounds most like your voice.
+          - button "Generate" [disabled]
+      - generic [ref=e66]:
+        - heading "Results" [level=2] [ref=e68]
+        - generic [ref=e70]: Your voice clips will appear here — best match first.
+      - generic [ref=e71]:
+        - generic [ref=e72]:
+          - heading "Your clips (1)" [level=2] [ref=e73]:
+            - text: Your clips
+            - generic [ref=e74]: (1)
+          - button "Clear all" [ref=e75]
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - paragraph [ref=e79]: Now the part recruiters love.
+            - paragraph [ref=e80]: My voice
+          - generic [ref=e81]: 90%
+          - link "⬇" [ref=e83] [cursor=pointer]:
+            - /url: /api/audio/51abf75a07d7_0.wav
+          - button "✕" [ref=e84]

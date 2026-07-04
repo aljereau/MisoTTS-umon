@@ -1,0 +1,19 @@
+{
+  "id": "p33270024",
+  "wav": "/home/aljereau/git/MisoTTS-umon/output/voiceover_lively/preview/p33270024.wav",
+  "ok": false,
+  "dur": 3.92,
+  "temperature": 0.8,
+  "topk": 40,
+  "seed": 32890,
+  "ref": "reference_lively.wav",
+  "drift": 2.32,
+  "term": -1.6,
+  "wer": 0.071,
+  "repeat": null,
+  "reasons": [
+    "voice drift 2.32>2.2 (sounds like a different voice)"
+  ],
+  "transcript": "Let me show you how Oman turns that into about 10 seconds of work.",
+  "secs": 188.0
+}

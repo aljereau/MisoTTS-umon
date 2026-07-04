@@ -1,0 +1,56 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Miso Studio
+      - generic [ref=e15]: voice playground
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your voices
+      - generic [ref=e71] [cursor=pointer]:
+        - generic [ref=e72]: M
+        - generic [ref=e73]:
+          - generic [ref=e74]: My voice
+          - generic [ref=e75]: 25.4s
+        - button "✕" [ref=e76]
+    - button "+ Add voice" [ref=e20]
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - heading "My voice" [level=1] [ref=e77]
+          - paragraph [ref=e26]: 25.4s reference
+        - generic [ref=e27]: ready
+      - generic [ref=e29]:
+        - button "Quick line" [ref=e30]
+        - button "Script" [ref=e31]
+      - generic [ref=e80]:
+        - button "✨ Write with AI" [ref=e81]
+        - textbox "Paste or write a full script. We'll split it into lines and voice each one…" [ref=e82]: Welcome to Miso. Your voice is ready.
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - generic [ref=e85]: Takes per line
+            - slider [ref=e91] [cursor=pointer]
+            - generic [ref=e92]: "1"
+          - button "Split into lines" [ref=e93]
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - heading "Lines (2)" [level=2] [ref=e96]:
+            - text: Lines
+            - generic [ref=e97]: (2)
+          - button "Generate all" [ref=e98]
+        - generic [ref=e99]:
+          - generic [ref=e100]:
+            - generic [ref=e101]: "1"
+            - generic:
+              - paragraph: Welcome to Miso.
+            - generic [ref=e113]: 29%
+            - button "↻ Re-roll" [ref=e115]
+          - generic [ref=e105]:
+            - generic [ref=e106]: "2"
+            - generic:
+              - paragraph: Your voice is ready.
+            - generic [ref=e116]: 36%
+            - button "↻ Re-roll" [ref=e118]
+        - generic [ref=e110]:
+          - button "Stitch & export" [ref=e119]
+          - link "⬇ Download narration.wav" [ref=e120] [cursor=pointer]:
+            - /url: /api/audio/narration_3660235d21.wav

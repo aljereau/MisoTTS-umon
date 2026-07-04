@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --radius: 0.5rem;
+}
+
+/* Tabular numbers utility */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Native audio element styling.
+   NOTE: no `width` here on purpose. This rule is unlayered, so in Tailwind v4 it would
+   override every `w-[...]` utility (unlayered CSS beats @layer utilities) — a global
+   `width:100%` once collapsed the header reference player to 8px in a flex row. Each
+   <audio> sets its own width via Tailwind instead. */
+audio {
+  height: 38px;
+  border-radius: 9px;
+}
+audio::-webkit-media-controls-panel {
+  background: #f5f5f4;
+}

@@ -74,6 +74,10 @@ generates Mimi audio codes from text and optional audio context, using a large
 Llama 3.2-style backbone and a smaller autoregressive audio decoder. To find out more
 about the architecture, read [our blog post](https://misolabs.ai/blog/miso-tts-8b).
 
+For a code-level walkthrough of how this repository works — the inference pipeline,
+the dual-transformer RVQ core, tokenization, and watermarking — see
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 The model is designed for high-quality conversational speech generation.
 This repository contains the inference
 code, model definition, and setup instructions for running Miso TTS locally.

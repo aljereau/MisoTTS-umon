@@ -1,0 +1,42 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Miso Studio
+      - generic [ref=e15]: voice playground
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your voices
+      - generic [ref=e18]: No voices yet — add one below.
+    - button "+ Add voice" [ref=e20]
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - heading "No voice selected" [level=1] [ref=e25]
+          - paragraph [ref=e26]: Add a voice to begin
+        - generic [ref=e27]: warming up…
+      - generic [ref=e30]:
+        - textbox "Type what you want the voice to say…" [ref=e31]: Now the part recruiters love.
+        - generic [ref=e32]:
+          - generic [ref=e33]:
+            - generic [ref=e34]:
+              - generic [ref=e35]: Delivery style
+              - generic [ref=e36]: Natural
+            - slider [ref=e41] [cursor=pointer]
+            - generic [ref=e42]:
+              - generic [ref=e43]: Steady & clear
+              - generic [ref=e44]: Lively & expressive
+          - generic [ref=e45]:
+            - generic [ref=e46]:
+              - generic [ref=e47]: How many to try
+              - generic [ref=e48]: "4"
+            - slider [ref=e53] [cursor=pointer]
+            - generic [ref=e54]:
+              - generic [ref=e55]: fast
+              - generic [ref=e56]: best match
+        - button "Advanced settings" [ref=e59] [cursor=pointer]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Makes a few versions and keeps the one that sounds most like your voice.
+          - button "Generate" [disabled]
+      - generic [ref=e62]:
+        - heading "Results" [level=2] [ref=e64]
+        - generic [ref=e66]: Your voice clips will appear here — best match first.

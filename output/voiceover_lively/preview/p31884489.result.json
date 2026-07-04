@@ -1,0 +1,19 @@
+{
+  "id": "p31884489",
+  "wav": "/home/aljereau/git/MisoTTS-umon/output/voiceover_lively/preview/p31884489.wav",
+  "ok": false,
+  "dur": 1.33,
+  "temperature": 0.9,
+  "topk": 50,
+  "seed": 23191,
+  "ref": "reference_lively.wav",
+  "drift": 2.55,
+  "term": -4.65,
+  "wer": 0.0,
+  "repeat": null,
+  "reasons": [
+    "voice drift 2.55>2.2 (sounds like a different voice)"
+  ],
+  "transcript": "Now the part recruiters love.",
+  "secs": 82.0
+}

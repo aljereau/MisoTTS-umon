@@ -1,0 +1,49 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Miso Studio
+      - generic [ref=e15]: voice playground
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your voices
+      - generic [ref=e67] [cursor=pointer]:
+        - generic [ref=e68]: M
+        - generic [ref=e69]:
+          - generic [ref=e70]: My voice
+          - generic [ref=e71]: 25.4s
+        - button "✕" [ref=e72]
+    - button "+ Add voice" [ref=e20]
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - heading "My voice" [level=1] [ref=e73]
+          - paragraph [ref=e26]: 25.4s reference
+        - generic [ref=e27]: ready
+      - generic [ref=e30]:
+        - textbox "Type what you want the voice to say…" [ref=e31]: Now the part recruiters love.
+        - generic [ref=e32]:
+          - generic [ref=e33]:
+            - generic [ref=e34]:
+              - generic [ref=e35]: Delivery style
+              - generic [ref=e36]: Natural
+            - slider [ref=e41] [cursor=pointer]
+            - generic [ref=e42]:
+              - generic [ref=e43]: Steady & clear
+              - generic [ref=e44]: Lively & expressive
+          - generic [ref=e45]:
+            - generic [ref=e46]:
+              - generic [ref=e47]: How many to try
+              - generic [ref=e48]: "4"
+            - slider [ref=e53] [cursor=pointer]
+            - generic [ref=e54]:
+              - generic [ref=e55]: fast
+              - generic [ref=e56]: best match
+        - button "Advanced settings" [ref=e59] [cursor=pointer]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Makes a few versions and keeps the one that sounds most like your voice.
+          - button "Generating…" [disabled]
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - heading "Results" [level=2] [ref=e64]
+          - generic [ref=e75]: 0/4 · creating…
+        - generic [ref=e66]: Your voice clips will appear here — best match first.

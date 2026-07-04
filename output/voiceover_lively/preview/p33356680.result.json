@@ -1,0 +1,19 @@
+{
+  "id": "p33356680",
+  "wav": "/home/aljereau/git/MisoTTS-umon/output/voiceover_lively/preview/p33356680.wav",
+  "ok": false,
+  "dur": 2.24,
+  "temperature": 0.75,
+  "topk": 40,
+  "seed": 33496,
+  "ref": "reference_lively.wav",
+  "drift": 3.09,
+  "term": -1.4,
+  "wer": 0.286,
+  "repeat": null,
+  "reasons": [
+    "voice drift 3.09>2.2 (sounds like a different voice)"
+  ],
+  "transcript": "500 people down to a ranked short list.",
+  "secs": 122.0
+}

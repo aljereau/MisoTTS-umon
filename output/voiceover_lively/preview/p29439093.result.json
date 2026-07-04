@@ -1,0 +1,19 @@
+{
+  "id": "p29439093",
+  "wav": "/home/aljereau/git/MisoTTS-umon/output/voiceover_lively/preview/p29439093.wav",
+  "ok": false,
+  "dur": 1.2,
+  "temperature": 1.0,
+  "topk": 80,
+  "seed": 6073,
+  "ref": "reference.wav",
+  "drift": 1.89,
+  "term": 2.15,
+  "wer": 0.4,
+  "repeat": null,
+  "reasons": [
+    "rising ending +2.2st (unresolved)"
+  ],
+  "transcript": "and the part where recruiters love.",
+  "secs": 76.0
+}

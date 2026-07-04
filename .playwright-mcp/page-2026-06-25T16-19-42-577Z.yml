@@ -1,0 +1,65 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic:
+        - generic: Miso Studio
+        - generic: voice playground
+    - generic [ref=e13]:
+      - generic [ref=e14]: Your voices
+      - generic [ref=e15]: No voices yet — add one below.
+    - button "+ Add voice" [ref=e17]:
+      - generic [ref=e18]: +
+      - generic [ref=e19]: Add voice
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - heading "No voice selected" [level=1] [ref=e24]
+          - paragraph [ref=e25]: Add a voice to begin
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - button "Quick line" [ref=e28]
+            - button "Script" [ref=e29]
+          - generic [ref=e30]: warming up…
+      - generic [ref=e32]:
+        - generic [ref=e34]:
+          - button "✨ Write with AI" [disabled] [ref=e35]
+          - textbox "Type what you want the voice to say…" [ref=e36]: Now the part recruiters love.
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - generic [ref=e39]:
+                - generic [ref=e40]: Delivery style
+                - generic [ref=e41]: Natural
+              - slider [ref=e46] [cursor=pointer]
+              - generic [ref=e47]:
+                - generic [ref=e48]: Steady & clear
+                - generic [ref=e49]: Lively & expressive
+            - generic [ref=e50]:
+              - generic [ref=e51]:
+                - generic [ref=e52]: How many to try
+                - generic [ref=e53]: "4"
+              - slider [ref=e58] [cursor=pointer]
+              - generic [ref=e59]:
+                - generic [ref=e60]: fast
+                - generic [ref=e61]: best match
+          - button "Advanced settings" [ref=e64] [cursor=pointer]
+          - generic [ref=e65]:
+            - generic [ref=e66]: Makes a few versions and keeps the one that sounds most like your voice.
+            - button "Generate" [disabled]
+        - generic [ref=e67]:
+          - heading "Results" [level=2] [ref=e69]
+          - generic [ref=e71]: Your voice clips will appear here — best match first.
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - heading "Your clips (1)" [level=2] [ref=e74]:
+            - text: Your clips
+            - generic [ref=e75]: (1)
+          - button "Clear all" [ref=e76]
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - paragraph [ref=e80]: Now the part recruiters love.
+            - paragraph [ref=e81]: My voice
+          - generic [ref=e82]: 90%
+          - link "⬇" [ref=e84] [cursor=pointer]:
+            - /url: /api/audio/51abf75a07d7_0.wav
+          - button "✕" [ref=e85]

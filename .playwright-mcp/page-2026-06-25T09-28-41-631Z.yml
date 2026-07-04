@@ -1,0 +1,51 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Miso Studio
+      - generic [ref=e15]: voice playground
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your voices
+      - generic [ref=e68] [cursor=pointer]:
+        - generic [ref=e69]: M
+        - generic [ref=e70]:
+          - generic [ref=e71]: My voice
+          - generic [ref=e72]: 25.4s
+        - button "✕" [ref=e73]
+    - button "+ Add voice" [ref=e20]
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - heading "My voice" [level=1] [ref=e74]
+          - paragraph [ref=e26]: 25.4s reference
+        - generic [ref=e27]: ready
+      - generic [ref=e30]:
+        - generic [ref=e77]:
+          - textbox "e.g. a warm 15-second ad for a coffee subscription" [active] [ref=e78]
+          - button "Write" [ref=e79]
+          - button "Cancel" [ref=e80]
+        - textbox "Type what you want the voice to say…" [ref=e32]: Now the part recruiters love.
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - generic [ref=e35]:
+              - generic [ref=e36]: Delivery style
+              - generic [ref=e37]: Natural
+            - slider [ref=e42] [cursor=pointer]
+            - generic [ref=e43]:
+              - generic [ref=e44]: Steady & clear
+              - generic [ref=e45]: Lively & expressive
+          - generic [ref=e46]:
+            - generic [ref=e47]:
+              - generic [ref=e48]: How many to try
+              - generic [ref=e49]: "4"
+            - slider [ref=e54] [cursor=pointer]
+            - generic [ref=e55]:
+              - generic [ref=e56]: fast
+              - generic [ref=e57]: best match
+        - button "Advanced settings" [ref=e60] [cursor=pointer]
+        - generic [ref=e61]:
+          - generic [ref=e62]: Makes a few versions and keeps the one that sounds most like your voice.
+          - button "Generate" [ref=e75]
+      - generic [ref=e63]:
+        - heading "Results" [level=2] [ref=e65]
+        - generic [ref=e67]: Your voice clips will appear here — best match first.

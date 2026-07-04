@@ -1,0 +1,19 @@
+{
+  "id": "p32048566",
+  "wav": "/home/aljereau/git/MisoTTS-umon/output/voiceover_lively/preview/p32048566.wav",
+  "ok": false,
+  "dur": 2.48,
+  "temperature": 0.95,
+  "topk": 50,
+  "seed": 24339,
+  "ref": "reference_lively.wav",
+  "drift": 2.65,
+  "term": -1.05,
+  "wer": 0.429,
+  "repeat": null,
+  "reasons": [
+    "voice drift 2.65>2.2 (sounds like a different voice)"
+  ],
+  "transcript": "500 people down to a ranch short list.",
+  "secs": 127.0
+}

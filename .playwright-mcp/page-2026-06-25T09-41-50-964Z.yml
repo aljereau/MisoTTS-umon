@@ -1,0 +1,33 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Miso Studio
+      - generic [ref=e15]: voice playground
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your voices
+      - generic [ref=e71] [cursor=pointer]:
+        - generic [ref=e72]: M
+        - generic [ref=e73]:
+          - generic [ref=e74]: My voice
+          - generic [ref=e75]: 25.4s
+        - button "✕" [ref=e76]
+    - button "+ Add voice" [ref=e20]
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - heading "My voice" [level=1] [ref=e77]
+          - paragraph [ref=e26]: 25.4s reference
+        - generic [ref=e27]: ready
+      - generic [ref=e29]:
+        - button "Quick line" [ref=e30]
+        - button "Script" [ref=e31]
+      - generic [ref=e80]:
+        - button "✨ Write with AI" [ref=e81]
+        - textbox "Paste or write a full script. We'll split it into lines and voice each one…" [ref=e82]: Welcome to Miso. Your voice is ready.
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - generic [ref=e85]: Takes per line
+            - slider [active] [ref=e91] [cursor=pointer]
+            - generic [ref=e92]: "3"
+          - button "Split into lines" [ref=e93]

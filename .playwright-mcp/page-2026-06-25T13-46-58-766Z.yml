@@ -1,0 +1,44 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Miso Studio
+      - generic [ref=e15]: voice playground
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your voices
+      - generic [ref=e19] [cursor=pointer]:
+        - generic [ref=e20]: M
+        - generic [ref=e21]:
+          - generic [ref=e22]: My voice
+          - generic [ref=e23]: 25.4s
+        - button "✕" [ref=e24]
+    - button "+ Add voice" [ref=e26]
+  - main [ref=e27]:
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - heading "My voice" [level=1] [ref=e31]
+          - generic [ref=e33]: Reference · 25.4s
+        - generic [ref=e35]: ready
+      - generic [ref=e37]:
+        - button "Quick line" [ref=e38]
+        - button "Script" [active] [ref=e39]
+      - generic [ref=e82]:
+        - button "✨ Write with AI" [ref=e83]
+        - textbox "Paste or write a full script. We'll split it into lines and voice each one…" [ref=e84]
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - generic [ref=e87]:
+              - generic [ref=e88]: Delivery style
+              - generic [ref=e89]: Natural
+            - slider [ref=e94] [cursor=pointer]
+          - generic [ref=e95]:
+            - generic [ref=e96]:
+              - generic [ref=e97]: Variety
+              - generic [ref=e98]: "40"
+            - slider [ref=e103] [cursor=pointer]
+        - generic [ref=e104]:
+          - generic [ref=e105]:
+            - generic [ref=e106]: Takes per line
+            - slider [ref=e112] [cursor=pointer]
+            - generic [ref=e113]: "3"
+          - button "Split into lines" [disabled]

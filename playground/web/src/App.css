@@ -1,0 +1,19 @@
+/* Miso Studio — app-level frame styles.
+   The CSS reset, Tailwind import, and theme tokens (stone palette, fonts) live in
+   index.css. This file holds only the full-height page frame and font smoothing for
+   the studio shell. (Replaces the Vite-template scaffold CSS that previously lived
+   here — the studio uses Tailwind utility classes, not these template classes.) */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-stone-50);
+  color: var(--color-stone-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

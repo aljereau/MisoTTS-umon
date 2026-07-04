@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Miso Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { sans:['Hanken Grotesk','system-ui','sans-serif'], serif:['Instrument Serif','Georgia','serif'], mono:['ui-monospace','SFMono-Regular','monospace'] },
+    borderRadius: { xl:'0.75rem', '2xl':'1rem' },
+  }}}
+</script>
+<style>
+  body{font-feature-settings:"cv11","ss01";}
+  .tnum{font-variant-numeric:tabular-nums}
+  /* shadcn-style range slider, neutral */
+  input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:999px;
+    background:linear-gradient(90deg,#1c1917 0 var(--p,45%),#e7e5e4 var(--p,45%) 100%);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+    background:#fff;border:1.5px solid #1c1917;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#fff;border:1.5px solid #1c1917;cursor:pointer}
+  audio{width:100%;height:38px;border-radius:9px}
+  audio::-webkit-media-controls-panel{background:#f5f5f4}
+  details>summary{list-style:none} details>summary::-webkit-details-marker{display:none}
+  .vmark{display:flex;align-items:flex-end;gap:2.5px;height:18px}
+  .vmark i{width:2.5px;border-radius:2px;background:#fff;display:block}
+</style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased">
+<div class="grid grid-cols-[300px_1fr] h-screen overflow-hidden">
+
+  <!-- sidebar -->
+  <aside class="bg-white border-r border-stone-200 flex flex-col min-h-0">
+    <div class="flex items-center gap-3 px-5 pt-6 pb-5">
+      <div class="w-10 h-10 rounded-xl bg-stone-900 grid place-items-center shrink-0">
+        <span class="vmark"><i style="height:7px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:11px"></i><i style="height:5px"></i></span>
+      </div>
+      <div>
+        <div class="font-serif text-[22px] leading-none">Miso Studio</div>
+        <div class="text-xs text-stone-500 mt-1">your voice, on tap</div>
+      </div>
+    </div>
+    <div class="px-5 text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2">Your voices</div>
+    <div class="overflow-auto flex-1 px-3" id="voices"></div>
+    <div class="p-4 border-t border-stone-100">
+      <button class="btn w-full py-2.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-sm font-semibold text-stone-700 transition-colors" onclick="openModal()">+ Add a voice</button>
+    </div>
+  </aside>
+
+  <!-- main -->
+  <main class="overflow-auto px-8 py-7 min-h-0">
+    <div class="flex items-start justify-between mb-6">
+      <div>
+        <h1 class="font-serif text-4xl leading-none">Create</h1>
+        <div class="flex items-center gap-3 mt-2">
+          <div class="text-stone-500 text-sm" id="curvoice">Pick a voice to get started</div>
+          <button id="prevBtn" class="btn hidden text-xs px-2.5 py-1 rounded-md border border-stone-200 bg-white hover:bg-stone-50 font-semibold text-stone-700" onclick="previewVoice()">▶ Preview voice</button>
+        </div>
+        <audio id="refaudio" class="hidden"></audio>
+      </div>
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-stone-200 text-xs text-stone-500 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500" id="dot"></span><span id="status">starting…</span></span>
+    </div>
+
+    <div class="bg-white border border-stone-200 rounded-2xl shadow-sm p-6">
+      <textarea id="text" rows="3" class="w-full resize-y bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-[15px] outline-none focus:border-stone-300 focus:ring-4 focus:ring-stone-900/5 transition" placeholder="Type what you want the voice to say…">Now the part recruiters love.</textarea>
+
+      <div class="grid grid-cols-[1fr_220px] gap-7 mt-6 items-end">
+        <div>
+          <div class="flex justify-between items-baseline mb-2.5"><span class="text-[13px] font-semibold text-stone-600">Delivery style</span><span class="text-[13px] font-bold" id="styleLbl">Natural</span></div>
+          <input type="range" id="style" min="0" max="100" value="45" oninput="onStyle()">
+          <div class="flex justify-between text-[11px] text-stone-400 mt-2"><span>Steady &amp; clear</span><span>Lively &amp; expressive</span></div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline mb-2.5"><span class="text-[13px] font-semibold text-stone-600">How many to try</span><span class="text-[13px] font-bold tnum" id="nv">4</span></div>
+          <input type="range" id="ntakes" min="1" max="8" value="4" oninput="onN()">
+          <div class="flex justify-between text-[11px] text-stone-400 mt-2"><span>fast</span><span>best match</span></div>
+        </div>
+      </div>
+
+      <details class="mt-5 border-t border-stone-100 pt-4">
+        <summary class="cursor-pointer text-[13px] font-semibold text-stone-500 select-none hover:text-stone-700">Advanced settings</summary>
+        <div class="grid grid-cols-[1fr_220px] gap-7 mt-4 items-end">
+          <div>
+            <div class="flex justify-between items-baseline mb-2.5"><span class="text-[13px] font-semibold text-stone-600">Variety</span><span class="text-[13px] font-bold tnum" id="kv">40</span></div>
+            <input type="range" id="topk" min="10" max="100" step="5" value="40" oninput="kv.textContent=this.value;setFill(this)">
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold text-stone-600 mb-2.5">Seed <span class="text-stone-400 font-normal">blank = random</span></div>
+            <div class="flex gap-2">
+              <input id="seed" placeholder="random" inputmode="numeric" class="flex-1 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-stone-300">
+              <button class="px-3 rounded-lg border border-stone-200 bg-white hover:bg-stone-50" onclick="seed.value=''" title="randomize">🎲</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="flex items-center justify-between gap-5 mt-6">
+        <div class="text-[13px] text-stone-500">Makes a few versions and keeps the one that sounds most like your voice.</div>
+        <button class="btn px-7 py-3 rounded-xl bg-stone-900 text-white font-semibold text-sm hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-sm" id="go" onclick="generate()" disabled>Generate</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 mt-9 mb-4">
+      <h2 class="font-serif text-2xl">Results</h2>
+      <div class="flex-1 max-w-[300px] h-1.5 rounded-full bg-stone-200 overflow-hidden"><i id="prog" class="block h-full w-0 bg-stone-900"></i></div>
+      <span class="text-[13px] text-stone-400" id="proglbl"></span>
+    </div>
+    <div id="takes"><div class="text-center text-stone-400 py-14 border border-dashed border-stone-200 rounded-2xl text-sm">Your voice clips will appear here — best match first.</div></div>
+  </main>
+</div>
+
+<!-- modal -->
+<div class="fixed inset-0 bg-stone-900/25 backdrop-blur-sm hidden place-items-center z-30" id="ov">
+  <div class="bg-white border border-stone-200 rounded-2xl shadow-xl w-[460px] max-w-[92vw] p-7" id="modalCard">
+    <h3 class="font-serif text-2xl">Add a voice</h3>
+    <p class="text-stone-500 text-sm mt-1 mb-5">Drop a clean recording (about 10–25 seconds). We'll transcribe it for you.</p>
+    <div class="mb-4">
+      <div class="text-[13px] font-semibold text-stone-600 mb-2">Recording</div>
+      <label class="block cursor-pointer text-center text-stone-500 border border-dashed border-stone-300 rounded-xl py-5 hover:border-stone-400 hover:bg-stone-50 transition" id="drop"><input type="file" id="file" accept="audio/*" hidden onchange="picked(this)"><span id="dropTxt">📁 Choose an audio file…</span></label>
+    </div>
+    <div class="mb-4"><div class="text-[13px] font-semibold text-stone-600 mb-2">Voice name</div>
+      <input id="vname" type="text" placeholder="e.g. My voice" class="w-full bg-stone-50 border border-stone-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-stone-300"></div>
+    <div class="mb-5"><div class="text-[13px] font-semibold text-stone-600 mb-2">What's said <span class="text-stone-400 font-normal">(optional)</span></div>
+      <textarea id="vtrans" rows="2" placeholder="Leave blank and we'll write it down" class="w-full resize-y bg-stone-50 border border-stone-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-stone-300"></textarea></div>
+    <div class="flex justify-end gap-2.5">
+      <button class="btn px-4 py-2.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-sm font-semibold" onclick="closeModal()">Cancel</button>
+      <button class="btn px-5 py-2.5 rounded-lg bg-stone-900 text-white text-sm font-semibold hover:bg-stone-800" id="savebtn" onclick="saveVoice()">Add voice</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let VOICES=[], CUR=null, THRESH=0.86, POLL=null, cards={};
+const $=id=>document.getElementById(id);
+const api=async(p,o)=>{const r=await fetch(p,o);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||r.status);return r.json();};
+function setFill(el){el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%');}
+function styleToTemp(v){return +(0.60+v/100*0.40).toFixed(2);}
+function styleLabel(v){return v<25?'Steady':v<50?'Natural':v<75?'Lively':'Expressive';}
+function onStyle(){const e=$('style');$('styleLbl').textContent=styleLabel(+e.value);setFill(e);}
+function onN(){$('nv').textContent=$('ntakes').value;setFill($('ntakes'));}
+function wireBtn(el){if(!el||el._w)return;el._w=1;
+  el.addEventListener('mousedown',()=>!el.disabled&&gsap.to(el,{scale:.97,duration:.1}));
+  el.addEventListener('mouseup',()=>gsap.to(el,{scale:1,duration:.12}));
+  el.addEventListener('mouseleave',()=>gsap.to(el,{scale:1,duration:.12}));}
+
+async function health(){try{const h=await api('/api/health');THRESH=h.threshold||0.86;
+  if(h.ready){$('dot').className='w-1.5 h-1.5 rounded-full bg-emerald-500';$('status').textContent='ready';$('go').disabled=!CUR;}
+  else if(h.error){$('status').textContent='load error';}
+  else{$('status').textContent='warming up…';setTimeout(health,3000);}
+}catch(e){setTimeout(health,3000);}}
+
+async function loadVoices(){VOICES=await api('/api/voices');
+  $('voices').innerHTML=VOICES.length?VOICES.map(v=>`
+    <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer mb-0.5 group transition-colors ${CUR===v.id?'bg-stone-100 ring-1 ring-stone-200':'hover:bg-stone-50'}" onclick="selVoice('${v.id}')">
+      <div class="w-9 h-9 rounded-lg bg-stone-900 text-white grid place-items-center font-bold text-sm shrink-0">${esc((v.name||'?').slice(0,1).toUpperCase())}</div>
+      <div class="min-w-0 flex-1"><div class="font-semibold text-sm truncate">${esc(v.name)}</div><div class="text-xs text-stone-400 tnum">${v.seconds||'?'}s</div></div>
+      <button class="opacity-0 group-hover:opacity-60 hover:!opacity-100 text-stone-400 hover:text-red-500 text-sm" onclick="event.stopPropagation();delVoice('${v.id}')">✕</button>
+    </div>`).join(''):`<div class="text-sm text-stone-400 px-3 py-3">No voices yet — add one below.</div>`;
+  if(!CUR&&VOICES.length)selVoice(VOICES[0].id);}
+function selVoice(id){CUR=id;const v=VOICES.find(x=>x.id===id);
+  $('curvoice').textContent=v?`Voice: ${v.name} · ${v.seconds}s`:'';
+  const pb=$('prevBtn');if(pb)pb.classList.toggle('hidden',!v);
+  $('go').disabled=!(v&&$('dot').classList.contains('bg-emerald-500'));loadVoices();}
+function previewVoice(){if(!CUR)return;const a=$('refaudio'),b=$('prevBtn');a.src='/api/voices/'+CUR+'/audio';a.play();b.textContent='⏸ Playing…';a.onended=()=>b.textContent='▶ Preview voice';}
+async function delVoice(id){if(!confirm('Delete this voice?'))return;await api('/api/voices/'+id,{method:'DELETE'});if(CUR===id)CUR=null;loadVoices();}
+
+function openModal(){$('ov').classList.remove('hidden');$('ov').classList.add('grid');gsap.from('#modalCard',{y:12,opacity:0,duration:.22,ease:'power3.out'});}
+function closeModal(){$('ov').classList.add('hidden');$('ov').classList.remove('grid');$('file').value='';$('vname').value='';$('vtrans').value='';$('drop').classList.remove('border-stone-400');$('dropTxt').textContent='📁 Choose an audio file…';}
+function picked(inp){const f=inp.files[0];if(f){$('drop').classList.add('border-stone-400');$('dropTxt').textContent='✓ '+f.name;if(!$('vname').value)$('vname').value=f.name.replace(/\.[^.]+$/,'');}}
+async function saveVoice(){const f=$('file').files[0];if(!f){alert('Pick an audio file');return;}
+  if(!$('vname').value.trim()){alert('Name the voice');return;}
+  const b=$('savebtn');b.textContent='Transcribing…';b.disabled=true;
+  try{const fd=new FormData();fd.append('file',f);fd.append('name',$('vname').value.trim());fd.append('transcript',$('vtrans').value.trim());
+    const v=await api('/api/voices',{method:'POST',body:fd});CUR=v.id;closeModal();await loadVoices();
+  }catch(e){alert('Upload failed: '+e.message);}b.textContent='Add voice';b.disabled=false;}
+
+async function generate(){if(!CUR)return;const go=$('go');go.disabled=true;go.textContent='Generating…';
+  cards={};$('takes').innerHTML='<div class="flex flex-wrap gap-4" id="grid"></div>';$('prog').style.width='0';
+  try{const spec={voice_id:CUR,text:$('text').value,temperature:styleToTemp(+$('style').value),topk:+$('topk').value,n_takes:+$('ntakes').value,seed:$('seed').value.trim()?+$('seed').value:null};
+    const {job_id}=await api('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(spec)});poll(job_id);
+  }catch(e){alert('Generate failed: '+e.message);resetGo();}}
+function resetGo(){const go=$('go');go.disabled=!CUR;go.textContent='Generate';}
+
+function poll(jid){clearInterval(POLL);const n=+$('ntakes').value;const tick=async()=>{
+  let j;try{j=await api('/api/jobs/'+jid);}catch(e){return;}
+  const done=j.takes.length;gsap.to('#prog',{width:(done/Math.max(1,n)*100)+'%',duration:.5,ease:'power2.out'});
+  $('proglbl').textContent=j.status==='done'?`${done} version${done!=1?'s':''} · done`:`${done}/${n} · creating…`;
+  render(j);
+  if(j.status==='done'||j.status==='error'){clearInterval(POLL);resetGo();
+    if(j.status==='error')$('takes').innerHTML=`<div class="text-center text-stone-400 py-14 border border-dashed border-stone-200 rounded-2xl">Something went wrong: ${esc(j.error||'unknown')}</div>`;}
+};tick();POLL=setInterval(tick,2000);}
+
+/* incremental render — never recreates a playing <audio> */
+function render(j){const grid=$('grid');if(!grid)return;
+  j.takes.forEach(t=>{if(cards[t.i])return;
+    const el=document.createElement('div');el.dataset.i=t.i;
+    el.className='take bg-white border border-stone-200 rounded-2xl shadow-sm p-5 basis-[300px] grow max-w-[380px] transition-shadow';
+    el.innerHTML=takeInner(t);grid.appendChild(el);cards[t.i]=el;gsap.from(el,{y:14,opacity:0,duration:.4,ease:'power3.out'});});
+  [...j.takes].filter(t=>t.similarity!=null).sort((a,b)=>b.similarity-a.similarity).forEach((t,r)=>cards[t.i]&&(cards[t.i].style.order=r));
+  j.takes.filter(t=>t.similarity==null).forEach(t=>cards[t.i]&&(cards[t.i].style.order=90));
+  Object.values(cards).forEach(el=>el.classList.remove('!border-stone-900','ring-1','ring-stone-900'));
+  if(j.best!=null&&cards[j.best])cards[j.best].classList.add('!border-stone-900','ring-1','ring-stone-900');}
+
+function takeInner(t){
+  if(t.error)return `<div class="flex items-center justify-between mb-2"><span class="text-xs text-stone-400">version ${t.i+1}</span></div>
+    <span class="text-xs px-2 py-1 rounded-md bg-red-50 text-red-600 border border-red-100">couldn't generate</span><div class="text-xs text-stone-400 italic mt-2">${esc(t.error)}</div>`;
+  const sim=t.similarity,pct=Math.max(4,Math.min(100,Math.round((sim-0.3)/0.6*100)));
+  const col=sim>=THRESH?'#059669':sim>=0.6?'#d97706':'#dc2626';
+  const w=t.wer==null?'':`<span class="text-[11px] px-2 py-1 rounded-md border ${t.wer<=0.2?'bg-emerald-50 text-emerald-700 border-emerald-100':t.wer<=0.45?'bg-amber-50 text-amber-700 border-amber-100':'bg-red-50 text-red-600 border-red-100'}">${Math.round((1-t.wer)*100)}% words clear</span>`;
+  const term=t.terminal==null?'':(t.terminal>1.5?`<span class="text-[11px] px-2 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-100">unfinished tone</span>`:`<span class="text-[11px] px-2 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">natural ending</span>`);
+  const badge=`<span class="best-badge text-[10px] font-bold tracking-wide px-2 py-1 rounded-full bg-stone-900 text-white" style="display:none">BEST MATCH</span>`;
+  return `<div class="flex items-center justify-between mb-3 min-h-[24px]"><span class="text-xs text-stone-400 tnum">version ${t.i+1} · ${t.dur}s</span>${badge}</div>
+    <div class="flex items-baseline justify-between mb-1.5"><span class="text-[27px] font-bold tnum" style="color:${col}">${Math.round(sim*100)}%</span><span class="text-[11px] uppercase tracking-wide text-stone-400 font-semibold">sounds like you ${sim>=THRESH?'✓':''}</span></div>
+    <div class="h-2 rounded-full bg-stone-100 overflow-hidden"><i class="block h-full rounded-full" style="width:${pct}%;background:${col}"></i></div>
+    <audio controls preload="none" src="${t.wav}" class="mt-3 mb-2.5"></audio>
+    <div class="flex flex-wrap gap-1.5">${w}${term}</div>
+    ${t.transcript?`<div class="text-xs text-stone-400 italic mt-3 truncate cursor-pointer" onclick="this.classList.toggle('truncate')">“${esc(t.transcript)}”</div>`:''}`;}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* show BEST badge via CSS on the best card */
+const sty=document.createElement('style');sty.textContent='.take.ring-stone-900 .best-badge{display:inline-flex!important}';document.head.appendChild(sty);
+
+document.querySelectorAll('.btn').forEach(wireBtn);
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeModal();});
+onStyle();onN();setFill($('topk'));health();loadVoices();
+gsap.from('aside',{x:-16,opacity:0,duration:.45,ease:'power3.out'});
+gsap.from('main > div, main > .bg-white',{y:14,opacity:0,duration:.45,stagger:.06,delay:.08,ease:'power3.out'});
+</script>
+</body>
+</html>

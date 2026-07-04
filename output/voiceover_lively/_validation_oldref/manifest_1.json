@@ -1,0 +1,168 @@
+{
+  "settings": {
+    "temperature": 0.75,
+    "topk": 50,
+    "attempts": 3,
+    "ref_seconds": "full",
+    "window_max": 2,
+    "window_max_seconds": 16.0,
+    "dtype": "float32",
+    "device": "cpu",
+    "qc": {
+      "max_drift": 99.0,
+      "max_terminal_st": 1.5,
+      "max_wer": 0.45
+    },
+    "tokenizer": "unsloth/Llama-3.2-1B (mirror)",
+    "reference": "reference.wav",
+    "asr": "base.en"
+  },
+  "total": 5,
+  "accepted": 5,
+  "needs_review": [],
+  "full_duration_s": 0.0,
+  "generated_minutes": 28.5,
+  "sentences": [
+    {
+      "id": "s01_01",
+      "scene": 1,
+      "scene_title": "The problem",
+      "text": "If you run a staffing agency, your real asset isn't your job board.",
+      "file": "sentences/s01_01.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7007,
+      "duration_s": 5.52,
+      "rms": 0.07,
+      "peak": 0.468,
+      "anchored_on": [],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.09,
+        "terminal_st": -4.1,
+        "wer": 0.231,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "If you run a staffing agency, your real asset isn't your job board. The staffing is"
+      }
+    },
+    {
+      "id": "s01_02",
+      "scene": 1,
+      "scene_title": "The problem",
+      "text": "It's your people, the contractors and candidates you already know.",
+      "file": "sentences/s01_02.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 2,
+      "seed": 16187,
+      "duration_s": 4.48,
+      "rms": 0.07,
+      "peak": 0.531,
+      "anchored_on": [
+        "s01_01"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.64,
+        "terminal_st": -1.15,
+        "wer": 0.2,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "people, the contractors and candidates you already know."
+      }
+    },
+    {
+      "id": "s01_03",
+      "scene": 1,
+      "scene_title": "The problem",
+      "text": "The problem is, when a client sends over a vacancy, finding the right three out of five hundred is a memory game.",
+      "file": "sentences/s01_03.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7021,
+      "duration_s": 8.8,
+      "rms": 0.07,
+      "peak": 0.529,
+      "anchored_on": [
+        "s01_01",
+        "s01_02"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.34,
+        "terminal_st": -3.7,
+        "wer": 0.045,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "The problem is when a client sends over a vacancy, finding the right of three out of  five hundred is a memory game."
+      }
+    },
+    {
+      "id": "s01_04",
+      "scene": 1,
+      "scene_title": "The problem",
+      "text": "You're scrolling spreadsheets, half-remembering who's good at what, who's free, who's nearby.",
+      "file": "sentences/s01_04.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7028,
+      "duration_s": 5.03,
+      "rms": 0.07,
+      "peak": 0.362,
+      "anchored_on": [
+        "s01_02",
+        "s01_03"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.69,
+        "terminal_st": -2.05,
+        "wer": 0.231,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "So Scalding Sputcheats, half remembering who's good at what, who's free, who's nearby."
+      }
+    },
+    {
+      "id": "s01_05",
+      "scene": 1,
+      "scene_title": "The problem",
+      "text": "Let me show you how Oomon turns that into about ten seconds of work.",
+      "file": "sentences/s01_05.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7035,
+      "duration_s": 5.6,
+      "rms": 0.07,
+      "peak": 0.385,
+      "anchored_on": [
+        "s01_03",
+        "s01_04"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.73,
+        "terminal_st": -2.3,
+        "wer": 0.071,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "Let me show you how Uman turns that into about 10 seconds of work."
+      }
+    }
+  ]
+}

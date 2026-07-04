@@ -1,0 +1,262 @@
+{
+  "settings": {
+    "temperature": 0.75,
+    "topk": 50,
+    "attempts": 3,
+    "ref_seconds": "full",
+    "window_max": 2,
+    "window_max_seconds": 16.0,
+    "dtype": "float32",
+    "device": "cpu",
+    "qc": {
+      "max_drift": 2.0,
+      "max_terminal_st": 1.5,
+      "max_wer": 0.45
+    },
+    "tokenizer": "unsloth/Llama-3.2-1B (mirror)",
+    "reference": "reference.wav",
+    "asr": "base.en"
+  },
+  "total": 8,
+  "accepted": 6,
+  "needs_review": [
+    "s04_02",
+    "s04_06"
+  ],
+  "full_duration_s": 0.0,
+  "generated_minutes": 39.5,
+  "sentences": [
+    {
+      "id": "s04_01",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "Ten seconds.",
+      "file": "sentences/s04_01.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7007,
+      "duration_s": 0.88,
+      "rms": 0.07,
+      "peak": 0.384,
+      "anchored_on": [],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.26,
+        "terminal_st": -1.8,
+        "wer": 0.0,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "10 seconds."
+      }
+    },
+    {
+      "id": "s04_02",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "Five hundred people down to a ranked shortlist.",
+      "file": "sentences/s04_02.wav",
+      "status": "best_of_failed",
+      "accepted": false,
+      "attempts_used": 3,
+      "seed": 7014,
+      "duration_s": 2.56,
+      "rms": 0.07,
+      "peak": 0.583,
+      "anchored_on": [
+        "s04_01"
+      ],
+      "needs_review": true,
+      "qc": {
+        "ok": false,
+        "drift": 1.88,
+        "terminal_st": -1.95,
+        "wer": 0.5,
+        "repeat": null,
+        "severity": 0.15,
+        "reasons": [
+          "word error 50%>45% (illegible/wrong words)"
+        ],
+        "transcript": "500 people down to a ranked short list."
+      }
+    },
+    {
+      "id": "s04_03",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "Every candidate gets a score and a tier.",
+      "file": "sentences/s04_03.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7021,
+      "duration_s": 2.24,
+      "rms": 0.07,
+      "peak": 0.34,
+      "anchored_on": [
+        "s04_01"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.7,
+        "terminal_st": -4.4,
+        "wer": 0.125,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "Every candidate gets a score and a tear."
+      }
+    },
+    {
+      "id": "s04_04",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "Excellent is eighty-five and up, then Strong, Moderate, and Weak. Colour-coded, so you can read the page at a glance.",
+      "file": "sentences/s04_04.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7028,
+      "duration_s": 6.0,
+      "rms": 0.07,
+      "peak": 0.429,
+      "anchored_on": [
+        "s04_01",
+        "s04_03"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.52,
+        "terminal_st": -1.1,
+        "wer": 0.182,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "Excellent is 85 and up then strong moderate and weak,  cold-recorded so you can read the page at a glance."
+      }
+    },
+    {
+      "id": "s04_05",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "And notice the two tabs up top, Available and Unavailable.",
+      "file": "sentences/s04_05.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7035,
+      "duration_s": 3.83,
+      "rms": 0.07,
+      "peak": 0.348,
+      "anchored_on": [
+        "s04_03",
+        "s04_04"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.87,
+        "terminal_st": -0.75,
+        "wer": 0.0,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "and notice the two tabs up top available and unavailable."
+      }
+    },
+    {
+      "id": "s04_06",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "Oomon already checked who's actually free by the start date.",
+      "file": "sentences/s04_06.wav",
+      "status": "best_of_failed",
+      "accepted": false,
+      "attempts_used": 3,
+      "seed": 7042,
+      "duration_s": 7.12,
+      "rms": 0.07,
+      "peak": 0.844,
+      "anchored_on": [
+        "s04_04",
+        "s04_05"
+      ],
+      "needs_review": true,
+      "qc": {
+        "ok": false,
+        "drift": 2.49,
+        "terminal_st": -15.5,
+        "wer": 0.5,
+        "repeat": null,
+        "severity": 0.15,
+        "reasons": [
+          "voice drift 2.49>2.0 (sounds like a different voice)",
+          "word error 50%>45% (illegible/wrong words)"
+        ],
+        "transcript": "I'm gonna check if it's actually free by the start date."
+      }
+    },
+    {
+      "id": "s04_07",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "Someone who frees up in two weeks shows as Planned, available from the seventh, instead of being silently dropped.",
+      "file": "sentences/s04_07.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7049,
+      "duration_s": 8.08,
+      "rms": 0.07,
+      "peak": 0.519,
+      "anchored_on": [
+        "s04_04",
+        "s04_05"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.08,
+        "terminal_st": -0.9,
+        "wer": 0.053,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "Someone who frees up in two weeks shows is planned, available from the seventh instead of being silently dropped."
+      }
+    },
+    {
+      "id": "s04_08",
+      "scene": 4,
+      "scene_title": "The results",
+      "text": "You decide if that's worth waiting for.",
+      "file": "sentences/s04_08.wav",
+      "status": "ok",
+      "accepted": true,
+      "attempts_used": 1,
+      "seed": 7056,
+      "duration_s": 1.76,
+      "rms": 0.07,
+      "peak": 0.314,
+      "anchored_on": [
+        "s04_05",
+        "s04_07"
+      ],
+      "needs_review": false,
+      "qc": {
+        "ok": true,
+        "drift": 1.62,
+        "terminal_st": -0.6,
+        "wer": 0.143,
+        "repeat": null,
+        "severity": 0.0,
+        "reasons": [],
+        "transcript": "decide if that's worth waiting for."
+      }
+    }
+  ]
+}
